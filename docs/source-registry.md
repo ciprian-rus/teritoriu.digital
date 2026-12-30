@@ -52,14 +52,15 @@ Licența `CC BY 4.0` a fost confirmată direct din câmpul `licenseInfo` al item
 - Instituție: Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI), temei HG nr. 777/2016
 - Rol candidat: componenta națională existentă pe care propunerea legislativă (`docs/adr/0004-conditional-address-registry-extension.md`) cere să fie valorificată pentru registrul de adresare — nomenclator stradal, identificator CUA (Cod Unic de Adresă)
 
-**Nu e înregistrată mai jos ca sursă activă** — verificare directă (workflow de investigare unică `discover-renns-access.yml`, rulat de două ori dintr-un runner GitHub Actions, 2026-08-17 și 2026-08-18, șters ulterior din `.github/workflows` — și-a atins scopul, rezultatul rămâne aici) nu a găsit niciun mecanism de acces programatic funcțional:
+**Nu e înregistrată mai jos ca sursă activă** — verificare directă (workflow de investigare unică `discover-renns-access.yml`, rulat dintr-un runner GitHub Actions de două ori în 2026-08-17/18, apoi re-rulat o dată în plus la 2026-12-30 pentru a nu trata rezultatul inițial ca etern valabil; șters din `.github/workflows` de fiecare dată după — și-a atins scopul, rezultatul rămâne aici) nu a găsit, nici de data asta, niciun mecanism de acces programatic funcțional. Detaliu și schimbările observate între cele două verificări: `docs/adr/0004-conditional-address-registry-extension.md`.
 
-| Endpoint candidat | Rezultat |
+| Endpoint candidat | Rezultat (2026-12-30, cea mai recentă verificare) |
 |---|---|
 | `renns.ancpi.ro` (portal + aplicație de consultare) | nu se rezolvă în DNS public |
-| `ancpi.ro/en/renns/` | HTTP 404 |
-| `geoportal.gov.ro` (metadata INSPIRE) | timeout la conectare |
-| Record INSPIRE UE „Adrese RENNS” | redirect (301) doar către pagina generică `data.europa.eu`, nu spre conținut RENNS |
+| `ancpi.ro/en/renns/` | redirect (301) direct la rădăcina site-ului — pagina nu mai există deloc, site ANCPI relansat complet |
+| `ancpi.ro` (rădăcină) | homepage reală a noului site; nicio mențiune RENNS vizibilă |
+| `geoportal.gov.ro` (metadata INSPIRE) | accesibil acum, dar record-ul specific dă 404 |
+| Record INSPIRE UE „Adrese RENNS” | domeniul `inspire-geoportal.ec.europa.eu` nu se mai rezolvă deloc (retras) |
 
 Textele descoperite prin căutare web (servicii WSDL/XML, integrare INSPIRE) fie descriu o arhitectură nemaiexpusă public, fie una accesibilă doar unor consumatori instituționali desemnați explicit, nu descoperibilă anonim. Fail-closed: nicio schemă de adresare nu se ingerează cu date reale până la un răspuns direct de la ANCPI (`renns@ancpi.ro`) care confirmă un mecanism real de acces pentru consumatori ca Teritoriu.digital.
 
