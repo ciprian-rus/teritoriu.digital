@@ -46,3 +46,15 @@ Verificarea promisă mai sus s-a făcut real, nu presupus: `.github/workflows/di
 - Record-ul INSPIRE de pe geoportalul UE pentru „Adrese RENNS” — redirecționează (301, urmărit cu `-L`), dar doar către pagina generică de start a `data.europa.eu`, nu către conținut specific RENNS; ID-ul de record pare să nu mai existe.
 
 **Concluzie**: la 2026-08-18, nu există niciun mecanism de acces programatic la datele RENNS confirmat funcțional. Textele găsite prin căutare web (WSDL/XML, servicii INSPIRE) descriu fie o arhitectură care nu (mai) e expusă public, fie una accesibilă doar unor consumatori instituționali autorizați explicit, nu descoperibilă anonim. Asta **nu** invalidează decizia acestui ADR — confirmă exact scenariul pentru care a fost proiectată poarta fail-closed de la punctul 3 al „Deciziei”: nicio schemă de adresare nu se ingerează cu date reale. Pasul următor rămas e unul uman, nu tehnic: contact direct cu ANCPI (`renns@ancpi.ro`) pentru a întreba explicit dacă există un mecanism de acces programatic pentru consumatori ca Teritoriu.digital — verificarea automată s-a epuizat cu rezultat negativ.
+
+## Re-verificare (2026-12-30)
+
+Peste 4 luni mai târziu, workflow-ul a fost restaurat temporar (#112) și rulat încă o dată, pentru a nu trata rezultatul din august ca etern valabil. Concluzia rămâne **neschimbată** — niciun acces programatic — dar cu schimbări reale observate:
+
+- `renns.ancpi.ro` — tot nu se rezolvă în DNS public (identic).
+- `ancpi.ro/en/renns/` — site-ul ANCPI a fost relansat complet (platformă nouă, Astro); pagina specifică RENNS nu mai există, redirecționează (301) direct la rădăcina site-ului, nu doar 404.
+- `ancpi.ro` (rădăcină) — homepage reală și funcțională a noului site, nu mai e anunțul temporar despre e-Terra din august; nicio mențiune RENNS vizibilă în conținutul capturat.
+- `geoportal.gov.ro` — **devenit accesibil** (nu mai face timeout), dar record-ul specific tot răspunde 404 după un redirect http→https.
+- Record-ul INSPIRE UE — domeniul `inspire-geoportal.ec.europa.eu` **nu se mai rezolvă deloc** (în august redirecționa către `data.europa.eu`); pare retras complet, nu doar mutat.
+
+Workflow-ul a fost restaurat din istoric doar pentru această rulare și șters din nou imediat după (#112 → cleanup ulterior) — rămâne o verificare punctuală, nu o sursă permanentă. Pasul următor rămâne contactul direct cu ANCPI.
